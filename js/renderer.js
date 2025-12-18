@@ -22,11 +22,25 @@ const Renderer = (function() {
                 const square = document.createElement('div');
                 square.className = 'chess-board__square';
 
-                const isLight = (rank + file) % 2 === 0;
+                const isLight = (rank + file) % 2 !== 0;
                 square.classList.add(isLight ? 'chess-board__square--light' : 'chess-board__square--dark');
 
                 square.dataset.rank = rank;
                 square.dataset.file = file;
+
+                if (rank === 0) {
+                    const fileLabel = document.createElement('span');
+                    fileLabel.className = 'square-label square-label--file';
+                    fileLabel.textContent = String.fromCharCode(97 + file);
+                    square.appendChild(fileLabel);
+                }
+
+                if (file === 0) {
+                    const rankLabel = document.createElement('span');
+                    rankLabel.className = 'square-label square-label--rank';
+                    rankLabel.textContent = rank + 1;
+                    square.appendChild(rankLabel);
+                }
 
                 boardElement.appendChild(square);
             }

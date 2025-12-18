@@ -57,9 +57,49 @@
     transform: scale(1.05);
 }
 
+.square-label {
+    position: absolute;
+    font-size: 12px;
+    font-weight: 700;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.square-label--file {
+    bottom: 2px;
+    right: 4px;
+}
+
+.square-label--rank {
+    top: 2px;
+    left: 4px;
+}
+
+.chess-board__square--light .square-label {
+    color: #b58863;
+}
+
+.chess-board__square--dark .square-label {
+    color: #f0d9b5;
+}
+
 @media (max-width: 640px) {
     .chess-board {
         max-width: 100%;
         border: 3px solid #6d4c41;
+    }
+
+    .square-label {
+        font-size: 10px;
+    }
+
+    .square-label--file {
+        bottom: 1px;
+        right: 2px;
+    }
+
+    .square-label--rank {
+        top: 1px;
+        left: 2px;
     }
 }
