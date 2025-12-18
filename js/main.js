@@ -133,13 +133,42 @@ const App = (function() {
         }
 
         Renderer.highlightSquares(attackedSquares);
-        updateCounter(attackedSquares.length);
+        updateCounter(attackedSquares);
     }
 
-    function updateCounter(count) {
+    function updateCounter(attackedSquares) {
         const counterElement = document.getElementById('square-count');
+        const halfBoardElement = document.getElementById('half-board-count');
+
         if (counterElement) {
-            counterElement.textContent = count;
+            counterElement.textContent = attackedSquares.length;
+        }
+
+        if (halfBoardElement) {
+            // For white: opponent half is ranks 4-7 (rows 5-8), own half is ranks 0-3 (rows 1-4)
+            // For black: opponent half is ranks 0-3 (rows 1-4), own half is ranks 4-7 (rows 5-8)
+            let opponentHalfCount = 0;
+            let ownHalfCount = 0;
+
+            attackedSquares.forEach(square => {
+                if (state.viewMode === 'w') {
+                    // White: opponent half = ranks 4-7, own half = ranks 0-3
+                    if (square.rank >= 4) {
+                        opponentHalfCount++;
+                    } else {
+                        ownHalfCount++;
+                    }
+                } else {
+                    // Black: opponent half = ranks 0-3, own half = ranks 4-7
+                    if (square.rank <= 3) {
+                        opponentHalfCount++;
+                    } else {
+                        ownHalfCount++;
+                    }
+                }
+            });
+
+            halfBoardElement.textContent = `(${opponentHalfCount}/${ownHalfCount})`;
         }
     }
 

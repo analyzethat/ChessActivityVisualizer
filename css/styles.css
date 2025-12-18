@@ -136,6 +136,14 @@ h1 {
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
 }
 
+.counter-detail {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 600;
+    margin-left: 8px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+}
+
 .info {
     margin-top: 20px;
     text-align: center;
