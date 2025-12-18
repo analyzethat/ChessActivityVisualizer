@@ -15,6 +15,7 @@ const App = (function() {
         Renderer.renderPieces(state.boardState);
 
         UIController.attachEventHandlers(App);
+        UIController.updateViewButton(state.viewMode);
 
         updateHighlights();
     }
@@ -49,6 +50,17 @@ const App = (function() {
         updateHighlights();
     }
 
+    function handleLoadFen(fenString) {
+        BoardManager.init(fenString);
+        state.boardState = BoardManager.getBoardState();
+        state.selectedPiece = null;
+
+        Renderer.clearSelectedPiece();
+        Renderer.renderPieces(state.boardState);
+
+        updateHighlights();
+    }
+
     function updateHighlights() {
         Renderer.clearHighlights();
 
@@ -74,6 +86,7 @@ const App = (function() {
 
     return {
         handlePieceClick: handlePieceClick,
-        handleViewToggle: handleViewToggle
+        handleViewToggle: handleViewToggle,
+        handleLoadFen: handleLoadFen
     };
 })();

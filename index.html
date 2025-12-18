@@ -13,8 +13,12 @@
         <h1>Chess Activity Visualizer</h1>
 
         <div class="controls">
+            <div class="fen-input-group">
+                <input type="text" id="fen-input" class="fen-input" placeholder="Paste FEN string here...">
+                <button id="load-fen" class="btn btn-secondary">Load Position</button>
+            </div>
             <button id="toggle-view" class="btn">
-                Show <span id="current-view">White</span> Activity
+                Show <span id="current-view">Black</span> Activity
             </button>
         </div>
 

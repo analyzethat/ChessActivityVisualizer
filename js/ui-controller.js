@@ -15,6 +15,20 @@ const UIController = (function() {
         if (toggleButton) {
             toggleButton.addEventListener('click', handleViewToggle);
         }
+
+        const loadFenButton = document.getElementById('load-fen');
+        if (loadFenButton) {
+            loadFenButton.addEventListener('click', handleLoadFen);
+        }
+
+        const fenInput = document.getElementById('fen-input');
+        if (fenInput) {
+            fenInput.addEventListener('keypress', function(event) {
+                if (event.key === 'Enter') {
+                    handleLoadFen();
+                }
+            });
+        }
     }
 
     function handleBoardClick(event) {
@@ -37,10 +51,32 @@ const UIController = (function() {
         }
     }
 
+    function handleLoadFen() {
+        const fenInput = document.getElementById('fen-input');
+        if (!fenInput) {
+            return;
+        }
+
+        const fenString = fenInput.value.trim();
+        if (!fenString) {
+            alert('Please enter a FEN string');
+            return;
+        }
+
+        if (app && typeof app.handleLoadFen === 'function') {
+            try {
+                app.handleLoadFen(fenString);
+                fenInput.value = '';
+            } catch (error) {
+                alert('Invalid FEN string: ' + error.message);
+            }
+        }
+    }
+
     function updateViewButton(viewMode) {
         const currentViewSpan = document.getElementById('current-view');
         if (currentViewSpan) {
-            currentViewSpan.textContent = viewMode === 'w' ? 'White' : 'Black';
+            currentViewSpan.textContent = viewMode === 'w' ? 'Black' : 'White';
         }
     }
 
