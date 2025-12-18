@@ -59,7 +59,9 @@ const Renderer = (function() {
             const file = parseInt(square.dataset.file);
             const piece = boardState.board[rank][file];
 
-            square.innerHTML = '';
+            const existingPieces = square.querySelectorAll('.chess-piece');
+            existingPieces.forEach(p => p.remove());
+
             square.classList.remove('chess-board__square--has-piece');
 
             if (piece) {
