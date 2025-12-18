@@ -80,6 +80,14 @@ const App = (function() {
         }
 
         Renderer.highlightSquares(attackedSquares);
+        updateCounter(attackedSquares.length);
+    }
+
+    function updateCounter(count) {
+        const counterElement = document.getElementById('square-count');
+        if (counterElement) {
+            counterElement.textContent = count;
+        }
     }
 
     document.addEventListener('DOMContentLoaded', init);

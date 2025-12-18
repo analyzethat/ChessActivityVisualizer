@@ -97,6 +97,29 @@ h1 {
     text-transform: uppercase;
 }
 
+.counter {
+    margin-top: 15px;
+    text-align: center;
+    padding: 12px 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.counter-label {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    margin-right: 8px;
+}
+
+.counter-value {
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
 .info {
     margin-top: 20px;
     text-align: center;
