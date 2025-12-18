@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chess Activity Visualizer</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/board.css">
+    <link rel="stylesheet" href="css/pieces.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Chess Activity Visualizer</h1>
+
+        <div class="controls">
+            <button id="toggle-view" class="btn">
+                Show <span id="current-view">White</span> Activity
+            </button>
+        </div>
+
+        <div id="chess-board" class="chess-board"></div>
+
+        <div class="info">
+            <p>Click a piece to see its individual activity, or use the button to toggle between white and black activity.</p>
+        </div>
+    </div>
+
+    <script src="js/fen-parser.js"></script>
+    <script src="js/board.js"></script>
+    <script src="js/piece-attacks.js"></script>
+    <script src="js/renderer.js"></script>
+    <script src="js/ui-controller.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
