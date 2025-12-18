@@ -29,6 +29,17 @@ const UIController = (function() {
                 }
             });
         }
+
+        const excludeCheckbox = document.getElementById('exclude-starting');
+        if (excludeCheckbox) {
+            excludeCheckbox.addEventListener('change', handleExcludeStartingToggle);
+        }
+    }
+
+    function handleExcludeStartingToggle() {
+        if (app && typeof app.handleExcludeStartingToggle === 'function') {
+            app.handleExcludeStartingToggle();
+        }
     }
 
     function handleBoardClick(event) {
