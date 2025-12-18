@@ -59,28 +59,29 @@
 
 .square-label {
     position: absolute;
-    font-size: 12px;
-    font-weight: 700;
+    font-size: 14px;
+    font-weight: 900;
     pointer-events: none;
-    z-index: 1;
+    z-index: 10;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5), -1px -1px 2px rgba(255, 255, 255, 0.3);
 }
 
 .square-label--file {
-    bottom: 2px;
-    right: 4px;
+    bottom: 3px;
+    right: 5px;
 }
 
 .square-label--rank {
-    top: 2px;
-    left: 4px;
+    top: 3px;
+    left: 5px;
 }
 
 .chess-board__square--light .square-label {
-    color: #b58863;
+    color: #8b5a3c;
 }
 
 .chess-board__square--dark .square-label {
-    color: #f0d9b5;
+    color: #d4c4a8;
 }
 
 @media (max-width: 640px) {
